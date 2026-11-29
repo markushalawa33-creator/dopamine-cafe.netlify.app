@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dopamine Cafe J-CITY Medan</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--tx:#3b2a20;--mu:#7a6757;--ac:#6f4a32;--ac2:#efe3d0;--ln:#e6dac6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1612;--card:#2a211b;--tx:#f3e9dc;--mu:#b9a792;--ac:#d1a273;--ac2:#3a2d24;--ln:#43342a;color-scheme:dark}}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+h1,h2,h3{font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:14px;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--ln);overflow-x:auto;white-space:nowrap}
+nav a{color:var(--tx);text-decoration:none;font-size:14px}
+nav b{margin-right:auto;color:var(--ac)}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;font-size:15px}
+.btn.o{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn.s{padding:6px 14px;font-size:13px}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 20px;background:linear-gradient(160deg,#4a3123,#8a5d3e 60%,#c9a57c);color:#fff8ee;animation:fade 1s ease both}
+.hero h1{font-size:clamp(34px,8vw,64px);letter-spacing:2px}
+.hero em{display:block;margin:12px 0;font-size:20px}
+.hero p{max-width:520px;opacity:.92}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.hero .btn{background:#fff8ee;color:#4a3123}.hero .btn.o{background:transparent;color:#fff8ee;border-color:#fff8ee}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section{padding:44px 18px;max-width:1000px;margin:auto}
+section h2{font-size:28px;margin-bottom:6px}
+.sub{color:var(--mu);margin:0 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.tabs button{border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:7px 16px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;animation:fade .6s ease both}
+.ph{aspect-ratio:4/3;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.card .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .d{font-size:13px;color:var(--mu);flex:1}
+.pr{font-weight:600;color:var(--ac);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gal figure{margin:0}.gal figcaption{font-size:12px;color:var(--mu);margin-top:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.pn{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.pn.w{max-width:760px}
+.pn h3{margin-bottom:10px}
+.pn input,.pn select,.pn textarea{width:100%;padding:9px 11px;margin:4px 0 10px;border:1px solid var(--ln);border-radius:10px;background:var(--card)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.q{display:flex;gap:8px;align-items:center}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln);background:var(--card);cursor:pointer}
+.seg{display:flex;gap:8px;margin-bottom:10px}.seg label{flex:1;border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center;cursor:pointer;background:var(--card)}
+.seg input{display:none;width:auto}.seg label:has(input:checked){background:var(--ac);color:var(--bg)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.map{width:100%;height:300px;border:0;border-radius:16px;background:var(--ac2)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:26px 16px 80px}
+footer a{color:var(--mu)}
+.sm{font-size:12px;color:var(--mu)}
+#lb img{max-width:94vw;max-height:88vh;border-radius:12px}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav><b>☕ Dopamine J-CITY</b><a href="#home">Beranda</a><a href="#menu">Menu</a><a href="#about">Tentang</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi &amp; Kontak</a></nav>
+
+<header class="hero" id="home">
+<h1>DOPAMINE CAFE J-CITY</h1>
+<em>“Good Food, Good Coffee, Good Mood.”</em>
+<p>Nikmati pengalaman bersantai dengan pilihan makanan, minuman, dan suasana cafe yang nyaman di J-CITY Medan.</p>
+<div class="row"><a class="btn" href="#menu">Lihat Menu</a><button class="btn" onclick="openCart()">Pesan Sekarang</button><a class="btn o" href="#galeri">Jelajahi Cafe</a></div>
+</header>
+
+<section id="menu"><h2>Semua Menu</h2><p class="sub">Pilih menu, tambahkan ke keranjang, lalu pesan lewat WhatsApp.</p><div class="tabs" id="tabs"></div><div class="grid" id="mg"></div></section>
+
+<section id="about"><h2>Tentang Cafe</h2><p class="sub">Dopamine Cafe J-CITY adalah tempat nongkrong di kompleks J-CITY, Medan Johor, dengan pilihan makanan, kopi, non-kopi, dan minuman signature.</p></section>
+
+<section id="galeri"><h2>Galeri Foto</h2><p class="sub">Ketuk foto untuk memperbesar. Foto diunggah pemilik lewat dashboard admin.</p><div class="gal" id="gal"></div></section>
+
+<section id="lokasi" style="padding-bottom:20px"><h2>Lokasi &amp; Kontak</h2>
+<p class="sub">RM.Garuda, Jln. Karya Wisata, Komp. J-CITY, Ruko J-LINE B23, Medan Johor, Medan, Sumatera Utara.</p>
+<iframe class="map" id="map" loading="lazy" title="Peta" src="https://www.google.com/maps?q=DOPAMINE+CAFE+J-CITY+Medan&amp;output=embed"></iframe>
+<div class="row2"><a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/my2nKo7YyWcR3Uaz7">Petunjuk Arah</a><a class="btn o" target="_blank" rel="noopener" id="waL">WhatsApp +62 813-8788-6388</a></div>
+<p class="sub" style="margin-top:12px">WhatsApp: +62 813-8788-6388<br>Jam operasional: hubungi cafe untuk informasi jam buka.</p></section>
+
+<footer>© Dopamine Cafe J-CITY · <a href="#" onclick="adminOpen();return false">Admin</a></footer>
+
+<button class="btn fab" onclick="openCart()">🛒 Keranjang (<span id="cc">0</span>)</button>
+
+<div class="ov" id="cartOv" onclick="if(event.target===this)this.classList.remove('on')"><div class="pn">
+<h3>Keranjang</h3><div id="ci"></div>
+<p><b>Total: <span id="ct">Rp0</span></b></p><p class="sm" id="cn"></p>
+<div class="seg"><label><input type="radio" name="mode" value="Makan di tempat" checked>Makan di tempat</label><label><input type="radio" name="mode" value="Takeaway">Takeaway</label></div>
+<input id="nm" placeholder="Nama pelanggan"><input id="wa" inputmode="tel" placeholder="Nomor WhatsApp (08…)"><textarea id="nt" rows="2" placeholder="Catatan khusus pesanan"></textarea>
+<button class="btn" style="width:100%" onclick="checkout()">Pesan via WhatsApp</button></div></div>
+
+<div class="ov" id="lb" onclick="this.classList.remove('on')" style="align-items:center"><img id="lbi" alt=""></div>
+
+<div class="ov" id="adOv" onclick="if(event.target===this)this.classList.remove('on')"><div class="pn w" id="adBody"></div></div>
+
+<script>
+const WA='6281387886388',PW_KEY='dc_pw';
+const NOP='Hubungi cafe untuk informasi harga';
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Penyimpanan penuh. Gunakan foto lebih kecil.');return false}};
+const cats={'Makanan Utama':'🍽️','Camilan':'🍰','Coffee':'☕','Non Coffee':'🥤','Signature Drinks':'🍹'};
+const seed=[['Makanan Utama','Nasi Goreng Dopamine'],['Makanan Utama','Mie Hotplate Seafood Singapore'],['Makanan Utama','Pizza Beef Pepperoni'],['Makanan Utama','Menu Nasi dan Lauk'],['Makanan Utama','Aneka Pasta'],['Camilan','Aneka Gorengan'],['Camilan','Snack Cafe'],['Camilan','Aneka Dessert'],['Camilan','Cake'],['Coffee','Hot Latte'],['Coffee','Americano'],['Coffee','Cappuccino'],['Coffee','Kopi Susu Gula Aren'],['Coffee','Coffee Latte'],['Non Coffee','Korean Strawberry Milk'],['Non Coffee','Matcha Frappe'],['Non Coffee','Aneka Minuman Cokelat'],['Non Coffee','Aneka Teh'],['Signature Drinks','Dopamine Signature Mocktail'],['Signature Drinks','Aneka Minuman Spesial Cafe']].map((a,i)=>({id:'m'+i,cat:a[0],name:a[1],desc:'',price:null,img:''}));
+const PH=['','',''];  // isi dengan foto sendiri (data URI) atau upload lewat Admin
+const galSeed=[['Interior, meja & kursi',PH[0]],['Bar & kasir',PH[1]],['Suasana cafe',PH[2]],['Tampak depan',''],['Interior lantai 2',''],['Area nongkrong',''],['Dekorasi & sudut Instagramable','']].map((a,i)=>({id:'g'+i,label:a[0],src:a[1]}));
+const MI=['','','',''];
+[['Coffee','Coffee Frappe',MI[0]],['Non Coffee','Choco Pandan dan Cookies N Cream Frappe',MI[1]],['Non Coffee','Minuman Buah',MI[2]],['Makanan Utama','Nasi Baby Cumi Mercon',MI[3]]].forEach((a,i)=>seed.push({id:'p'+i,cat:a[0],name:a[1],desc:'',price:null,img:a[2]}));
+let menu=ld('dc_menu2',seed),gal=ld('dc_gal2',galSeed),orders=ld('dc_orders',[]),cart={},cat='Semua';
+document.getElementById('waL').href='https://wa.me/'+WA;
+
+function renderTabs(){const t=['Semua',...Object.keys(cats)];document.getElementById('tabs').innerHTML=t.map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderMenu(){const l=menu.filter(m=>cat==='Semua'||m.cat===cat);document.getElementById('mg').innerHTML=l.map(m=>`<div class="card"><div class="ph">${m.img?`<img src="${m.img}" alt="${esc(m.name)}" data-z="1">`:cats[m.cat]||'☕'}</div><div class="b"><h3 style="font-size:16px">${esc(m.name)}</h3><div class="d">${esc(m.desc)}</div><div class="pr">${m.price?rp(m.price):NOP}</div><button class="btn s" data-a="${m.id}">+ Tambah</button></div></div>`).join('')||'<p class="sub">Belum ada menu.</p>'}
+function renderGal(){document.getElementById('gal').innerHTML=gal.map(g=>`<figure><div class="ph" style="border-radius:12px">${g.src?`<img src="${g.src}" alt="${esc(g.label)}" data-z="1">`:'📷'}</div><figcaption>${esc(g.label)}</figcaption></figure>`).join('')}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.c){cat=t.dataset.c;renderTabs();renderMenu()}
+ if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;upd();t.textContent='✓ Ditambahkan';setTimeout(()=>t.textContent='+ Tambah',700)}
+ if(t.dataset.z){document.getElementById('lbi').src=t.src;document.getElementById('lb').classList.add('on')}
+ if(t.dataset.q){const[id,d]=t.dataset.q.split('|');cart[id]=(cart[id]||0)+Number(d);if(cart[id]<=0)delete cart[id];upd();renderCart()}});
+function lines(){return Object.keys(cart).map(id=>({m:menu.find(x=>x.id===id),n:cart[id]})).filter(x=>x.m)}
+function upd(){document.getElementById('cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){renderCart();document.getElementById('cartOv').classList.add('on')}
+function renderCart(){const l=lines();document.getElementById('ci').innerHTML=l.map(x=>`<div class="it"><span>${esc(x.m.name)}<br><span class="sm">${x.m.price?rp(x.m.price):NOP}</span></span><span class="q"><button data-q="${x.m.id}|-1">−</button>${x.n}<button data-q="${x.m.id}|1">+</button></span></div>`).join('')||'<p class="sub">Keranjang masih kosong.</p>';
+ const tot=l.reduce((a,x)=>a+(x.m.price||0)*x.n,0);document.getElementById('ct').textContent=rp(tot);
+ document.getElementById('cn').textContent=l.some(x=>!x.m.price)?'Total belum termasuk menu yang harganya belum tersedia.':''}
+function normWa(v){let d=String(v).replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d}
+function checkout(){const l=lines();if(!l.length)return alert('Pilih menu terlebih dahulu.');
+ const nm=document.getElementById('nm').value.trim(),wa=normWa(document.getElementById('wa').value);
+ if(!nm)return alert('Isi nama pelanggan.');if(wa.length<10)return alert('Isi nomor WhatsApp yang benar.');
+ const mode=document.querySelector('input[name=mode]:checked').value,note=document.getElementById('nt').value.trim();
+ const tot=l.reduce((a,x)=>a+(x.m.price||0)*x.n,0);
+ const o={id:Date.now(),time:new Date().toLocaleString('id-ID'),name:nm,wa,mode,note,total:tot,status:'Baru',items:l.map(x=>({n:x.m.name,q:x.n,p:x.m.price}))};
+ orders.unshift(o);sv('dc_orders',orders);
+ const txt=`*Pesanan Dopamine Cafe J-CITY*\nJenis: ${mode}\nNama: ${nm}\nWhatsApp: +${wa}\n\n`+l.map(x=>`• ${x.m.name} x${x.n}${x.m.price?' = '+rp(x.m.price*x.n):' (harga: hubungi cafe)'}`).join('\n')+`\n\nTotal: ${rp(tot)}`+(note?`\nCatatan: ${note}`:'');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');cart={};upd();document.getElementById('cartOv').classList.remove('on')}
+
+/* ADMIN : data tersimpan di browser ini saja) */
+function adminOpen(){let pw=ld(PW_KEY,'dopamine123');const p=prompt('Password admin:');if(p===null)return;if(p!==pw)return alert('Password salah.');adminRender()}
+function img2data(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/i.width),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};i.src=r.result};r.readAsDataURL(f)}
+function adminRender(){const b=document.getElementById('adBody');
+ b.innerHTML=`<h3>Dashboard Admin</h3><h4>Pesanan masuk (${orders.length})</h4><div class="tbl">${orders.map((o,i)=>`<div class="it"><span>${esc(o.time)} · ${esc(o.name)} · ${esc(o.mode)} · ${rp(o.total)}<br><span class="sm">${o.items.map(x=>esc(x.n)+' x'+x.q).join(', ')}${o.note?' · '+esc(o.note):''}</span></span><select data-os="${i}" style="width:auto">${['Baru','Diproses','Siap','Selesai','Batal'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></div>`).join('')||'<p class="sub">Belum ada pesanan.</p>'}</div>
+ <h4>Menu</h4><button class="btn s" onclick="addM()">+ Tambah menu</button>${menu.map((m,i)=>`<div class="it"><span>${esc(m.name)}<br><span class="sm">${esc(m.cat)} · ${m.price?rp(m.price):'tanpa harga'}</span></span><span><button class="btn s o" onclick="editM(${i})">Edit</button> <button class="btn s o" onclick="delM(${i})">Hapus</button></span></div>`).join('')}
+ <h4>Foto galeri</h4>${gal.map((g,i)=>`<div class="it"><span>${esc(g.label)}</span><input type="file" accept="image/*" data-gi="${i}" style="width:auto;max-width:55%"></div>`).join('')}
+ <button class="btn s o" onclick="chPw()">Ganti password</button> <button class="btn s" onclick="document.getElementById('adOv').classList.remove('on')">Tutup</button>`;
+ document.getElementById('adOv').classList.add('on');
+ b.querySelectorAll('[data-os]').forEach(s=>s.onchange=()=>{orders[s.dataset.os].status=s.value;sv('dc_orders',orders)});
+ b.querySelectorAll('[data-gi]').forEach(f=>f.onchange=()=>img2data(f.files[0],d=>{gal[f.dataset.gi].src=d;if(sv('dc_gal2',gal)){renderGal();adminRender()}}))}
+function fm(m,i){const b=document.getElementById('adBody');
+ b.innerHTML=`<h3>${i<0?'Tambah':'Edit'} Menu</h3>Nama<input id="fn" value="${esc(m.name)}">Kategori<select id="fc">${Object.keys(cats).map(c=>`<option${c===m.cat?' selected':''}>${c}</option>`).join('')}</select>Harga (Rp, kosongkan jika belum ada)<input id="fp" type="number" inputmode="numeric" value="${m.price||''}">Deskripsi<textarea id="fd" rows="2">${esc(m.desc)}</textarea>Foto<input id="ff" type="file" accept="image/*">
+ <button class="btn" id="fs">Simpan</button> <button class="btn o" onclick="adminRender()">Batal</button>`;
+ document.getElementById('fs').onclick=()=>{const save=img=>{const n={...m,name:document.getElementById('fn').value.trim()||'Tanpa nama',cat:document.getElementById('fc').value,price:Number(document.getElementById('fp').value)||null,desc:document.getElementById('fd').value.trim(),img:img??m.img};if(i<0)menu.push(n);else menu[i]=n;if(sv('dc_menu2',menu)){renderMenu();adminRender()}};
+  const f=document.getElementById('ff').files[0];f?img2data(f,save):save()}}
+function addM(){fm({id:'m'+Date.now(),cat:'Coffee',name:'',desc:'',price:null,img:''},-1)}
+function editM(i){fm(menu[i],i)}
+function delM(i){if(confirm('Hapus menu ini?')){menu.splice(i,1);sv('dc_menu2',menu);renderMenu();adminRender()}}
+function chPw(){const p=prompt('Password baru:');if(p){sv(PW_KEY,p);alert('Password diganti.')}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))});
+document.getElementById('home').style.backgroundImage='linear-gradient(rgba(40,25,15,.62),rgba(40,25,15,.62)),url('+PH[0]+')';document.getElementById('home').style.backgroundSize='cover';document.getElementById('home').style.backgroundPosition='center';
+renderTabs();renderMenu();renderGal();
+</script>
+</body>
+  </html>
+  
